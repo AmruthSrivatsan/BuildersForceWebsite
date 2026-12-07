@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import ScrollToTop from './components/ScrollToTop';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import Lenis from 'lenis';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import CursorFollower from './components/CursorFollower';
+import CommandPalette from './components/CommandPalette';
 
 import Home from './pages/Home';
 import Discover from './pages/Discover';
@@ -15,43 +17,105 @@ import WhoWeAre from './pages/WhoWeAre';
 import Contact from './pages/Contact';
 import NotFound from './pages/NotFound';
 
-export default function App() {
-  const [mousePos, setMousePos] = useState({ x: -1000, y: -1000 });
+const ROUTE_TITLES = {
+  '/': 'BuildersForce.ai | Enterprise AI Engineering',
+  '/discover': 'Discover Phase | BuildersForce.ai',
+  '/build': 'Build Phase | BuildersForce.ai',
+  '/operate': 'Operate Phase | BuildersForce.ai',
+  '/accelerators': 'Accelerators | BuildersForce.ai',
+  '/what-we-think': 'What We Think | BuildersForce.ai',
+  '/case-studies': 'Case Studies | BuildersForce.ai',
+  '/who-we-are': 'Who We Are | BuildersForce.ai',
+  '/contact': 'Contact | BuildersForce.ai',
+};
 
+function AppShell() {
+  const [cmdOpen, setCmdOpen] = useState(false);
+  const location = useLocation();
+
+  // Single Lenis smooth-scroll spine (disabled under prefers-reduced-motion)
   useEffect(() => {
-    const handleMouseMove = (e) => {
-      setMousePos({ x: e.clientX, y: e.clientY });
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) return;
+
+    const lenis = new Lenis({
+      duration: 1.05,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.4,
+    });
+
+    window.__lenis = lenis;
+    let rafId;
+    const raf = (time) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
     };
-    
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+      delete window.__lenis;
+    };
+  }, []);
+
+  // Scroll reset + dynamic document title on route change
+  useEffect(() => {
+    document.title = ROUTE_TITLES[location.pathname] || 'BuildersForce.ai | Enterprise AI Engineering';
+    if (window.__lenis) {
+      window.__lenis.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [location.pathname]);
+
+  // Global Cmd+K / Ctrl+K shortcut for Command Palette
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCmdOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
   return (
-    <BrowserRouter>
-      {/* Flashlight Halo Overlay */}
-      <div 
-        className="flashlight-halo" 
-        style={{
-          background: `radial-gradient(circle 400px at ${mousePos.x}px ${mousePos.y}px, rgba(0, 150, 136, 0.15) 0%, rgba(0, 150, 136, 0.05) 50%, transparent 100%)`
-        }}
-      />
-      
-      <ScrollToTop />
-      <Navbar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/discover" element={<Discover />} />
-        <Route path="/build" element={<Build />} />
-        <Route path="/operate" element={<Operate />} />
-        <Route path="/accelerators" element={<Accelerators />} />
-        <Route path="/what-we-think" element={<WhatWeThink />} />
-        <Route path="/case-studies" element={<CaseStudies />} />
-        <Route path="/who-we-are" element={<WhoWeAre />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+    <>
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
+
+      <CursorFollower />
+      <Navbar onOpenCommand={() => setCmdOpen(true)} />
+
+      <div key={location.pathname} id="main-content" className="page-transition-stage">
+        <Routes location={location}>
+          <Route path="/" element={<Home />} />
+          <Route path="/discover" element={<Discover />} />
+          <Route path="/build" element={<Build />} />
+          <Route path="/operate" element={<Operate />} />
+          <Route path="/accelerators" element={<Accelerators />} />
+          <Route path="/what-we-think" element={<WhatWeThink />} />
+          <Route path="/case-studies" element={<CaseStudies />} />
+          <Route path="/who-we-are" element={<WhoWeAre />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </div>
+
       <Footer />
+      <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} />
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppShell />
     </BrowserRouter>
   );
 }
