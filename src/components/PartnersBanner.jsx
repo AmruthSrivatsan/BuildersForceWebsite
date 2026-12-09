@@ -52,7 +52,7 @@ function PartnerSet({ hidden = false }) {
 export default function PartnersBanner() {
   return (
     <section className="partners-band" aria-label="Our Partners">
-      <div className="container">
+      <div className="partners-inner">
         <div className="partners-layout">
           {/* Permanently anchored Strategic Partner Spotlight: Sarvam */}
           <div className="partner-featured">
@@ -78,12 +78,18 @@ export default function PartnersBanner() {
 
           <div className="partners-divider" aria-hidden="true" />
 
-          {/* Continuous Editorial Marquee for Ecosystem & Enterprise Partners */}
+          {/* Full-bleed Continuous Editorial Marquee for Ultrawide & All Viewports */}
           <div className="partners-marquee-col">
             <span className="partners-marquee-label">Trusted Across Enterprise &amp; Public Sector</span>
             <div className="partners-marquee-viewport">
               <div className="partners-marquee-track">
+                {/* First half (4 sets) + Second identical half (4 sets) => seamless -50% loop even on 5K ultrawide */}
                 <PartnerSet />
+                <PartnerSet hidden />
+                <PartnerSet hidden />
+                <PartnerSet hidden />
+                <PartnerSet hidden />
+                <PartnerSet hidden />
                 <PartnerSet hidden />
                 <PartnerSet hidden />
               </div>
