@@ -6,6 +6,7 @@ import BlueprintCanvas from '../components/BlueprintCanvas';
 import InteractiveCard from '../components/InteractiveCard';
 import MagneticButton from '../components/MagneticButton';
 import AnimatedMetric from '../components/AnimatedMetric';
+import PartnersBanner from '../components/PartnersBanner';
 
 const PANELS = [
   {
@@ -138,6 +139,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ── OUR PARTNERS BANNER ── */}
+      <PartnersBanner />
 
       {/* ── WHAT DRIVES US ── */}
       <section className="section" style={{ paddingBottom: '48px' }}>

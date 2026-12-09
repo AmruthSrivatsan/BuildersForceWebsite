@@ -1780,6 +1780,216 @@ input:focus, textarea:focus {
 }
 
 /* ── REDUCED MOTION ── */
+/* ── PARTNERS BANNER (HOME) ── */
+.partners-band {
+  position: relative;
+  background: var(--off-white);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 36px 0;
+  overflow: hidden;
+}
+
+.partners-layout {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.partner-featured {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding-right: 8px;
+}
+
+.partner-featured-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--blue);
+}
+
+.partner-featured-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  background: var(--white);
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+}
+
+.partner-featured-mark:hover {
+  transform: translateY(-2px);
+  border-color: rgba(37, 99, 235, 0.45);
+  box-shadow: var(--shadow-md);
+}
+
+.partner-logo-sarvam {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+.partner-logo-sarvam-wordmark {
+  height: 24px;
+  width: auto;
+  display: block;
+}
+
+.partners-divider {
+  width: 1px;
+  height: 68px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+.partners-marquee-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.partners-marquee-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--slate-dark);
+}
+
+.partners-marquee-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.partners-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: partnersMarquee 26s linear infinite;
+}
+
+.partners-marquee-viewport:hover .partners-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes partnersMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-33.3333%, 0, 0);
+  }
+}
+
+.partners-track-group {
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  padding-right: 56px;
+}
+
+.partner-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  opacity: 0.82;
+  transition: opacity 0.28s ease, transform 0.32s var(--ease-out);
+}
+
+.partner-item:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.partner-logo {
+  display: block;
+  width: auto;
+  object-fit: contain;
+}
+
+.partner-logo--times {
+  height: 52px;
+}
+
+.partner-logo--ather {
+  height: 22px;
+}
+
+.partner-logo--cbi {
+  height: 44px;
+}
+
+.partner-logo--ebek {
+  height: 36px;
+}
+
+.partner-caption {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .partners-layout {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .partner-featured {
+    align-items: center;
+    padding-right: 0;
+  }
+
+  .partners-divider {
+    width: 100%;
+    height: 1px;
+  }
+
+  .partners-marquee-label {
+    text-align: center;
+  }
+
+  .partners-track-group {
+    gap: 40px;
+    padding-right: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partners-marquee-track {
+    animation: none !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .partners-track-group[aria-hidden='true'] {
+    display: none;
+  }
+
+  .partners-marquee-viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .line-rise,
   .hero-stagger,
